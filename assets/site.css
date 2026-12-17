@@ -68,7 +68,7 @@ footer{border-top:6px solid var(--green);padding-block:2.25rem}
 #faceGl{position:absolute;left:-35%;top:-35%;width:170%;height:170%;pointer-events:none}
 @media(min-width:640px){.stage{--w:500px}}
 @media(min-width:768px){.stage{--w:600px}}
-@media(min-width:1024px){.stage{--w:clamp(520px,calc(96vh - 16.4vw - 4.4rem),46vw)}}
+@media(min-width:1024px){.stage{--w:clamp(360px,calc(96vh - 16.4vw - 4.4rem),46vw)}}
 @keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
 .statement{font-family:Anton,Impact,sans-serif;font-size:clamp(1.5rem,2.7vw,2.15rem);line-height:1.28;max-width:34ch;margin:0;text-wrap:pretty}
