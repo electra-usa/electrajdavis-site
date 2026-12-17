@@ -21,17 +21,25 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="./assets/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./assets/face/rest-640.webp" as="image" type="image/webp" crossorigin media="(max-width:759px)">
+<link rel="preload" href="./assets/face/rest-1024.webp" as="image" type="image/webp" crossorigin media="(min-width:760px)">
 <link rel="stylesheet" href="./assets/site.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://electrajdavis.me/#electra", "name": "Electra Davis", "alternateName": "Electra J Davis", "url": "https://electrajdavis.me/", "image": "https://electrajdavis.me/assets/electra-davis-headshot.jpg", "jobTitle": "AI and Automation Consultant", "description": "Electra Davis is an Army retiree with 20+ years in operations and an MBA in Data Analytics and Marketing. She builds AI for operations, back office and foundations.", "email": "mailto:electra@simplifies.systems", "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Tulane University, A.B. Freeman School of Business"}, {"@type": "CollegeOrUniversity", "name": "Charter Oak State College"}], "knowsAbout": ["Operations", "AI automation", "Knowledge management", "Workflow design", "Data analytics"], "sameAs": ["https://linkedin.com/in/electrajdavis", "https://www.linkedin.com/company/electra-davis-consulting", "https://electrasimplifies.systems", "https://www.skool.com/invisible-links-and-workflows/"]}, {"@type": "ProfessionalService", "@id": "https://electrajdavis.me/#business", "name": "Electra Davis Consulting", "alternateName": "Stractical.AI", "url": "https://electrajdavis.me/consulting/", "founder": {"@id": "https://electrajdavis.me/#electra"}, "email": "electra@simplifies.systems", "areaServed": "US", "image": "https://electrajdavis.me/assets/share.jpg", "description": "Electra Davis Consulting offers AI and automation consulting for service businesses with teams under 50. Stractical.AI is its consulting brand."}, {"@type": "WebSite", "@id": "https://electrajdavis.me/#site", "url": "https://electrajdavis.me/", "name": "Electra Davis", "publisher": {"@id": "https://electrajdavis.me/#electra"}}, {"@type": "ProfilePage", "url": "https://electrajdavis.me/", "mainEntity": {"@id": "https://electrajdavis.me/#electra"}}]}</script>
 </head>
-<body class="">
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><a class="name" href="./">Electra Davis</a><nav aria-label="Main"><a href="./speaking/">Speaking</a><a href="./work/">Work</a><a href="./cv/">CV</a><a href="./consulting/">Consulting</a></nav></header>
 <main id="main">
-<section class="hero wrap"><div class="say"><h1>Hi, I'm Electra. <span>“Boring” AI specialist and experienced organizational transformation leader who's been doing workforce efficiency and operations since carbon paper and triplicate documentation.</span></h1>
+<section class="stage" aria-label="Introduction">
+<h1 class="hero-heading">Hi, I&rsquo;m Electra</h1>
+<div class="hero-portrait-wrap" id="magnetWrap"><div class="hero-portrait-inner">
+<img id="faceFallback" crossorigin="anonymous" src="./assets/face/rest-640.webp" width="640" height="640" alt="Illustrated portrait of Electra Davis, smiling, with short curly blond hair">
+<canvas id="faceGl" aria-hidden="true"></canvas>
+</div></div>
+</section>
+<section class="intro wrap"><p class="statement">&ldquo;Boring&rdquo; AI specialist and experienced organizational transformation leader who's been doing workforce efficiency and operations since carbon paper and triplicate documentation.</p>
 <p class="lead sub">Now I use AI and automation to make the tasks that support how things run more efficient.</p>
-<p class="lead">An Army retiree with 20+ years in operations and an MBA in Data Analytics and Marketing, I specialize in operations and back-office automation, data-informed decision making, and risk management through knowledge management.</p></div>
-<div class="face"><img src="./assets/electra-davis-headshot.jpg" width="900" height="1024" alt="Electra Davis, smiling, with short curly blond hair and a black T-shirt"></div></section>
+<p class="lead">An Army retiree with 20+ years in operations and an MBA in Data Analytics and Marketing, I specialize in operations and back-office automation, data-informed decision making, and risk management through knowledge management.</p></section>
 <section class="fork" aria-labelledby="q"><h2 id="q" class="wrap">What brings you here?</h2>
 <div class="doors"><a class="door stay" href="#look"><span class="big">Stay and look around</span><span>See my talks, my work and my CV.</span></a>
 <a class="door consult" href="./consulting/"><span class="big">I'm here for consulting work</span><span>Go to my business consulting side, Stractical.AI.</span></a></div></section>
@@ -50,5 +58,6 @@
 <p class="fine">&copy; 2026 Electra Davis Consulting and Electra Simplifies Systems. Stractical.AI is a brand of Electra Davis Consulting.</p>
 </div>
 </footer>
+<script src="./assets/face/portrait.js" data-base="./assets/face/" defer></script>
 </body>
 </html>
