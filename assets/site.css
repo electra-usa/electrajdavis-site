@@ -31,6 +31,7 @@ img{display:block;max-width:100%;height:auto}
 .door:hover .big{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:.15em}
 .door:focus-visible{outline-color:#fff;outline-offset:-8px}
 section.wrap{padding-block:clamp(2.5rem,6vw,4.5rem)}
+.hero h1 span{display:block;font-size:clamp(1.5rem,2.7vw,2.15rem);line-height:1.28;margin-top:.9rem;text-wrap:pretty}.lead.sub{font-weight:700}.lead.sub+.lead{margin-top:.75rem}
 section.hero{padding-block:0}
 .row{display:grid;grid-template-columns:13rem 1fr auto;gap:.5rem 2rem;align-items:baseline;padding-block:1.75rem;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
 .row p{margin:0}.go{font-weight:700;color:var(--green);text-decoration:underline;text-underline-offset:.2em}
