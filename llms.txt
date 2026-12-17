@@ -1,0 +1,11 @@
+# Electra Davis
+
+> Electra Davis is an Army retiree with 20+ years in operations and an MBA in Data Analytics and Marketing. She builds AI for operations, back office and foundations.
+
+Based just outside New Orleans, Louisiana. Contact: electra@stractical.ai
+
+## Pages
+- [Speaking](https://electrajdavis.me/speaking/): talks, formats, host bios and how to book
+- [Work](https://electrajdavis.me/work/): projects marked live, demo or in progress
+- [CV](https://electrajdavis.me/cv/): experience, education and credentials
+- [Consulting](https://electrajdavis.me/consulting/): Electra Davis Consulting, AI and automation for service businesses with teams under 50. Stractical.AI is its consulting brand.
