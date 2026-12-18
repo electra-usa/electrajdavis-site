@@ -293,7 +293,7 @@ STATS_A = [
   stat("Certification program budget reconciled", (900, "$", "K")),                                   # resume
 ]
 STATS_B = [
-  stat("Hours of hands-on building with AI", (1000, "", "+")),                                        # resume
+  stat("Hours of hands-on building with AI", (1124,)),   # her figure, 2026-12-18
   stat("Adults trained in person", (967, "", "+")),                                                   # her figure
   stat("Enterprise software rollouts supported, leading training and adoption", (2, "", "x")),        # count: resume; role: Nov 30 interview transcript
   stat("Years as a trusted advisor to senior leaders", (10, "", "+")),                                # Nov 30 interview transcript: "more than a decade"
