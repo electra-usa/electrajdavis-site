@@ -286,7 +286,7 @@ def stat(label, *nums):
     return f'<article class="stat{" two" if len(nums) > 1 else ""}"><div class="nums">{"".join(num(*n) for n in nums)}</div><p>{label}</p></article>'
 STATS_A = [
   stat("Large-scale organizational change", (2, "", "", "instances"), (6, "", "", "years")),          # her figures
-  stat("Years of project management", (13,)),                                                        # her figure
+  stat("Years of project management", (15,)),   # 2008 to 2023, her figure
   stat("Concurrent multi-stakeholder initiatives managed", (8, "", "+")),                             # resume
   stat("Dispersed teams coordinated across the U.S.", (6, "", "", "locations"), (4, "", "", "time zones")),  # resume
   stat("Standard operating procedures written during a restructuring", (21,)),                        # resume
