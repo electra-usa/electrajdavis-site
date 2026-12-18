@@ -149,7 +149,7 @@ QUOTES = [
   dict(q="Thank you, Electra - It's so important to check behind Claude as you are instructing - Claude is doing a great job for me but, I've spent a lot of time correcting rules and behavior - it pays off!", who="R.S.", ini="RS", sub="Fellow speaker, AI-Powered 2027"),
 ]
 def quote(t):
-    return f'<figure class="card" style="margin:0">{QM}<blockquote class="q" style="margin:0 0 2rem">{esc(t["q"])}</blockquote><figcaption class="who"><span class="ini" aria-hidden="true">{t["ini"]}</span><span><b>{t["who"]}</b><span>&#8627; {t["sub"]}</span></span></figcaption></figure>'
+    return f'<figure class="card" style="margin:0">{QM}<blockquote class="q">{esc(t["q"])}</blockquote><figcaption class="who"><span class="ini" aria-hidden="true">{t["ini"]}</span><span><b>{t["who"]}</b><span>&#8627; {t["sub"]}</span></span></figcaption></figure>'
 def tilt(side, name, alt, label, ai=False):
     f = f"assets/speaking/{name}.jpg"
     if os.path.exists(os.path.join(ROOT, f)):
@@ -164,11 +164,11 @@ speaking = stage("Speaking", "In-person events. Virtual events. Corporate traini
 <div class="mid rv"><h2>Need a speaker?</h2><p class="lead">I&rsquo;m available for in-person events, virtual events, and corporate training.</p><a class="btn big" href="{mail}">Email a speaking request</a></div>
 </div></section>
 <section class="band duo" aria-label="Where I have spoken and what attendees say"><div class="wrap">
-<div data-car data-dir="right" role="group" aria-labelledby="where">
+<div data-car data-bleed data-dir="right" role="group" aria-labelledby="where">
 <div class="car-head rv"><h2 id="where">Where I&rsquo;ve <em>spoken</em></h2><p>Press a card to pause it.</p></div>
 <div class="car rv"><div class="track">{"".join(poster(e) for e in EVENTS)}</div></div>
 </div>
-<div data-car role="group" aria-labelledby="say">
+<div data-car data-bleed role="group" aria-labelledby="say">
 <div class="car-head rv"><h2 id="say">What <em>attendees</em> say</h2></div>
 <div class="car rv"><div class="track">{"".join(quote(t) for t in QUOTES)}</div></div>
 </div>
