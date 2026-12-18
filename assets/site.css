@@ -73,6 +73,7 @@ section.wrap,.band{padding-block:clamp(4rem,9vw,7.5rem)}
 .lead{font-size:clamp(1.15rem,1.7vw,1.45rem);line-height:1.55;max-width:none;margin-top:1.5rem}
 .lead.sub{font-weight:700}
 .statement{font-family:Anton,Impact,sans-serif;font-size:clamp(2rem,5.2vw,4.4rem);line-height:1.1;max-width:none;margin:0;text-wrap:balance}
+.home .intro{text-align:center}.home .intro .lead{margin-inline:auto}
 .statement .since{display:block;margin-top:.55em;font-family:"Times New Roman",Times,Georgia,serif;font-style:italic;font-weight:400;font-size:.52em;line-height:1.3;color:var(--soft);text-wrap:pretty}
 .fork h2{text-align:center}
 .doors{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3.5rem);margin-top:clamp(2rem,5vw,4rem)}
