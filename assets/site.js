@@ -15,7 +15,7 @@ if('IntersectionObserver' in window&&!reduced){
 /* carousel: one card every 3 s, 0.8 s slide, tripled cards so it loops. data-dir="right" runs the other way. */
 [].forEach.call(document.querySelectorAll('[data-car]'),function(root){
   var car=root.querySelector('.car'),track=root.querySelector('.track'),orig=[].slice.call(track.children),n=orig.length,gap=24;
-  var right=root.dataset.dir==='right',auto=root.dataset.auto!=='0'&&!reduced,fade=!right;
+  var right=root.dataset.dir==='right',auto=root.dataset.auto!=='0'&&!reduced,fade=true;
   for(var k=0;k<2;k++)orig.forEach(function(c){var d=c.cloneNode(true);d.setAttribute('aria-hidden','true');d.removeAttribute('tabindex');[].forEach.call(d.querySelectorAll('a,button'),function(x){x.tabIndex=-1});track.appendChild(d)});
   var cards=[].slice.call(track.children),cw,step,offset=0,paused=false,busy=false;
   function size(){cw=innerWidth<768?innerWidth-48:427.5;step=cw+gap;track.style.setProperty('--cw',cw+'px');set(right?step*n:0,true)}

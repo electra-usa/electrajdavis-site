@@ -100,7 +100,7 @@ section.wrap,.band{padding-block:clamp(4rem,9vw,7.5rem)}
 .car-head p{margin:0;color:var(--soft)}
 .car{position:relative;overflow:hidden;padding-block:1.5rem;margin-inline:calc(var(--pad)*-1)}
 .track{display:flex;gap:24px;padding-left:var(--pad);transition:transform .8s cubic-bezier(.4,0,.2,1);will-change:transform}
-.track.snap{transition:none}
+.track.snap,.track.snap>*{transition:none!important}
 .card{flex:0 0 auto;width:var(--cw,427.5px);background:#fff;border-radius:32px;padding:2rem 1.5rem;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 4px 16px rgba(0,0,0,.08);transition:opacity .4s ease-out,transform .4s ease-out}
 .band .card{box-shadow:0 4px 16px rgba(40,30,20,.09)}
 .card .qm{width:2rem;height:2rem;color:var(--ink);margin-bottom:1.5rem}
