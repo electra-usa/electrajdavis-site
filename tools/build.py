@@ -264,7 +264,6 @@ projects = stage("Projects", "What I&rsquo;ve built, and what&rsquo;s still a de
 allp = [(n["name"], n["goal"]) for n in NOTES] + [(html.unescape(t), d) for _, t, d in RE + HS] + [("Stractical Rep", "A chat assistant for businesses that close on trust.")]
 write("projects/index.html", page("/projects/", "Projects | Electra J. Davis, MBA", "Projects by Electra J. Davis, MBA: custom Claude skills, plugins and workflows, real estate analysis tools and home staging systems, each marked live, demo or in progress.", projects,
   [PERSON, WEBSITE, crumbs("Projects", "/projects/"), {"@type": "ItemList", "name": "Projects by Electra J. Davis", "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": {"@type": "CreativeWork", "name": t, "description": d, "creator": {"@id": SITE + "/#electra"}}} for i, (t, d) in enumerate(allp)]}], "../", nav="projects"))
-write("work/index.html", f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Projects | Electra J. Davis, MBA</title><link rel="canonical" href="{SITE}/projects/"><meta http-equiv="refresh" content="0; url=../projects/"><meta name="robots" content="noindex"></head><body><p><a href="../projects/">This page moved to Projects.</a></p></body></html>\n')
 
 # ---------------------------------------------------------------- CV
 JOBS = [
