@@ -52,9 +52,9 @@ em.serif,.serif{font-family:"Times New Roman",Times,Georgia,serif;font-style:ita
 @keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
 
-/* Consulting button: one flat tan from the portrait (hair and skin tones), no gradient, no dark brown */
-.iri{position:relative;display:inline-flex;align-items:center;gap:.6em;padding:.95rem 1.55rem;border-radius:999px;color:var(--ink);font:700 .95rem/1.25 "Open Sans",Arial,sans-serif;text-decoration:none;background:#c6a587;border:1px solid #c6a587;transition:background-color .25s ease,border-color .25s ease,transform .25s ease}
-.iri:hover{background:#d6baa0;border-color:#d6baa0;transform:translateY(-2px)}
+/* Consulting button: gradient from the blonde in the portrait hair to tan, no dark brown */
+.iri{position:relative;display:inline-flex;align-items:center;gap:.6em;padding:.95rem 1.55rem;border-radius:999px;color:var(--ink);font:700 .95rem/1.25 "Open Sans",Arial,sans-serif;text-decoration:none;background:linear-gradient(100deg,#e0cdb4 0%,#c6a587 100%);border:0;transition:filter .25s ease,transform .25s ease}
+.iri:hover{filter:brightness(1.06);transform:translateY(-2px)}
 .iri:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 6px #fff}
 .iri .arr{display:inline-block;transition:transform .25s ease}.iri:hover .arr{transform:translateX(4px)}
 
