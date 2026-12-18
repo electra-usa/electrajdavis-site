@@ -117,7 +117,7 @@ section.wrap,.band{padding-block:clamp(4rem,9vw,7.5rem)}
 @media(min-width:768px){.card{border-radius:28px;padding:1.75rem 1.75rem 1.9rem}}
 /* speaking page: summits and quotes read as one block */
 .duo [data-car]+[data-car]{margin-top:clamp(2.25rem,4.5vw,3.5rem)}.duo .car-head{margin-bottom:clamp(1.25rem,2.5vw,2rem)}.duo .card{cursor:pointer}.duo>.wrap{max-width:none;padding-inline:0}.duo .car{max-width:none;margin-inline:0;padding-inline:0}.duo .car-head{padding-inline:var(--pad)}
-.duo .card:not(.poster){aspect-ratio:4/3;padding:1.4rem 1.6rem;border-radius:28px;overflow:hidden}.duo .card .qm{width:1.25rem;height:1.25rem;margin-bottom:.5rem}.duo .card .q{margin:0 0 .6rem;font-size:.9rem;line-height:1.5}.duo .car-head{text-align:center;align-items:center;gap:.5rem}
+.duo .card:not(.poster){aspect-ratio:4/3;padding:1.4rem 1.6rem;border-radius:28px;overflow:hidden}.duo .card .qm{width:1.25rem;height:1.25rem;margin-bottom:.5rem}.duo .card .q{margin:0 0 .6rem;font-size:.9rem;line-height:1.5}.duo .car-head{text-align:left;align-items:flex-start;gap:.5rem;max-width:96rem;margin-inline:auto}
 .car-note{position:absolute;left:50%;bottom:.1rem;transform:translateX(-50%);margin:0;font-size:.78rem;font-weight:700;letter-spacing:.06em;color:#fff;background:rgba(12,12,12,.82);padding:.3rem .8rem;border-radius:999px;white-space:nowrap;pointer-events:none}.car-note:empty{display:none}
 [data-car] .car-head.rv.in{animation-delay:.1s}[data-car] .car.rv.in{animation-delay:.3s}[data-car] .car-nav.rv.in{animation-delay:.4s}
 
