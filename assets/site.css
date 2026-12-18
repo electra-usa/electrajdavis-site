@@ -43,8 +43,8 @@ em.serif,.serif{font-family:"Times New Roman",Times,Georgia,serif;font-style:ita
 .hero-meta{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:1.4rem;text-align:center;padding-inline:var(--pad)}
 .hero-meta .tagline{max-width:24rem}
 @media(min-width:900px){
-.home .stage{--w:clamp(430px,min(52vw,calc((100vh - 8.1rem - 4.5vw)/.92)),900px);height:calc(4.5vw + var(--w)*.92 + 3.5rem);min-height:calc(16.4vw + 9rem);padding-bottom:0}
-.hero-portrait-wrap{position:absolute;top:4.5vw;margin:0}
+.home .stage{--w:clamp(430px,min(52vw,calc((100vh - 8.1rem - 4.5vw)/.92)),900px);--top:calc(10.3vw - var(--w)*.02);height:calc(var(--top) + var(--w)*.92 + 3.5rem);min-height:calc(16.4vw + 9rem);padding-bottom:0}
+.hero-portrait-wrap{position:absolute;top:var(--top);margin:0}
 .hero-meta{position:absolute;inset:auto 0 2.2rem 0;flex-direction:row;justify-content:space-between;align-items:flex-end;text-align:left;pointer-events:none}
 .hero-meta>*{pointer-events:auto}
 .hero-meta .tagline{max-width:min(24rem,23vw)}
