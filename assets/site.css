@@ -43,8 +43,9 @@ em.serif,.serif{font-family:"Times New Roman",Times,Georgia,serif;font-style:ita
 .hero-meta{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:1.4rem;text-align:center;padding-inline:var(--pad)}
 .hero-meta .tagline{max-width:24rem}
 @media(min-width:900px){
-.home .stage{--w:clamp(430px,min(52vw,calc((100vh - 8.1rem - 4.5vw)/.92)),900px);--top:calc(10.3vw - var(--w)*.02);height:calc(var(--top) + var(--w)*.92 + 3.5rem);min-height:calc(16.4vw + 9rem);padding-bottom:0}
+.home .stage{--w:clamp(430px,min(52vw,calc((100vh - 8.1rem - 4.5vw)/.92)),900px);--top:calc(7.2vw - var(--w)*.02);height:calc(var(--top) + var(--w)*.92 + .5rem);min-height:calc(16.4vw + 9rem);padding-bottom:0}
 .hero-portrait-wrap{position:absolute;top:var(--top);margin:0}
+.home .hero-heading{scale:1 .7;transform-origin:50% 0}
 .hero-meta{position:absolute;inset:auto 0 2.2rem 0;flex-direction:row;justify-content:space-between;align-items:flex-end;text-align:left;pointer-events:none}
 .hero-meta>*{pointer-events:auto}
 .hero-meta .tagline{max-width:min(24rem,23vw)}
@@ -82,7 +83,8 @@ section.wrap,.band{padding-block:clamp(4rem,9vw,7.5rem)}
 .fork{padding-bottom:calc(clamp(4rem,9vw,7.5rem)*.75)!important}.about{padding-top:calc(clamp(4rem,9vw,7.5rem)*.75)!important}
 .jump{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}.jump a{font-size:.85rem;font-weight:600;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--bone);border-radius:999px;padding:.38rem .85rem}.jump a:hover,.jump a:focus-visible{border-color:var(--ink)}.kit article{scroll-margin-top:1.25rem}
 .about .rows{margin-top:clamp(1.5rem,4vw,3rem);border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:17rem 1fr auto;gap:.5rem 2rem;align-items:baseline;padding-block:2.25rem;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.row h2{font-size:clamp(1.6rem,2.6vw,2.4rem)}
+.row{display:grid;grid-template-columns:19rem 1fr auto;gap:.5rem 2rem;align-items:baseline;padding-block:2.25rem;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
 .row p{margin:0}.go{font-weight:700;color:var(--brown);text-decoration:underline;text-underline-offset:.2em;white-space:nowrap}
 .row:hover h2{color:var(--brown)}
 .cols{display:grid;grid-template-columns:1fr 2fr;gap:1.25rem 3rem}
@@ -228,5 +230,7 @@ h2{font-size:1.55rem}.statement{font-size:1.7rem}.lead{font-size:1.02rem;margin-
 .side h3{font-size:1.36rem;line-height:1.36rem}
 .shot{grid-template-columns:5.5rem 1fr}
 }
+/* wide screens: text grows with the window; the home statement stays the size it was */
+@media(min-width:1440px){html{font-size:clamp(16px,calc(16px + (100vw - 1440px)*.006),22px)}.statement{font-size:70.4px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-heading,.hero-portrait-wrap{animation:none}.rv{opacity:1}.rv.in{animation:none}.track,.note,.tilt,.tilt img{transition:none}}
 @media print{.top,footer,.skip,.noprint{display:none!important}.stage{background:none}.hero-heading{font-size:26pt;white-space:normal;text-align:left;-webkit-text-fill-color:#000;background:none}.hero-portrait-wrap{display:none}.rv{opacity:1}}
