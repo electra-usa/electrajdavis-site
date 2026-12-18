@@ -1,11 +1,20 @@
-# Electra Davis
+# Electra J. Davis, MBA
 
-> Electra Davis is an Army retiree with 20+ years in operations and an MBA in Data Analytics and Marketing. She builds AI for operations, back office and foundations.
+> Electra J. Davis, MBA is a career operations leader and specialist in "boring" AI and platform-agnostic knowledge management systems. She is an Army retiree with 20+ years in operations and an MBA in Data Analytics and Marketing from Tulane University (2026).
 
-Based just outside New Orleans, Louisiana. Contact: electra@simplifies.systems
+Based in New Orleans, LA. Contact: electra@simplifies.systems
+
+## What she does
+- "Boring" AI: operations, back office and foundations. No artistic or creative work.
+- Platform-agnostic knowledge management systems, including her Adaptive Knowledge Management System ("the Octopus").
+- Speaking: in-person events, virtual events and corporate training.
 
 ## Pages
-- [Speaking](https://electrajdavis.me/speaking/): talks, formats, host bios and how to book
-- [Work](https://electrajdavis.me/work/): projects marked live, demo or in progress
-- [CV](https://electrajdavis.me/cv/): experience, education and credentials
+- [Projects](https://electrajdavis.me/projects/): custom skills, plugins and workflows, real estate analysis tools and home staging systems, each marked live, demo or in progress
+- [CV](https://electrajdavis.me/cv/): CV download, with an experience timeline
+- [Speaking](https://electrajdavis.me/speaking/): where she has spoken, what attendees say, and a press kit with bios, fast facts, talk topics and a headshot
 - [Consulting](https://electrajdavis.me/consulting/): Electra Davis Consulting, AI and automation for service businesses with teams under 50. Stractical.AI is its consulting brand.
+
+## Bios
+- One line: Electra J. Davis, MBA is a career operations leader and specialist in "boring" AI and platform-agnostic knowledge management systems.
+- Short: Electra Davis is a retired Army Ops Strategist turned MBA and New Orleans Area AI Automation Consultant. Online, Electra helps solo and micro-staffed online businesses sort out the files, folders and information management scaffolding needed to move from prompts and skills to hands-off automations.
