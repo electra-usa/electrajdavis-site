@@ -160,8 +160,8 @@ def tilt(side, name, alt, label, ai=False):
 mail = f"mailto:{EMAIL}?subject=Speaking%20request%20for%20Electra%20J.%20Davis&amp;body=Event%20name:%0D%0ADate%20and%20time%20zone:%0D%0AWho%20attends:%0D%0AIn%20person,%20virtual%20or%20corporate%20training:%0D%0ALength:%0D%0ATopic%20you%20have%20in%20mind:%0D%0AEvent%20link:"
 speaking = stage("Speaking", "In-person events. Virtual events. Corporate training.", "../") + f'''
 <section class="wrap"><div class="ask one">
-<div class="pic rv">{tilt("l", "electra-headshot-frame", "Electra J. Davis, headshot", "Photo")}<a class="btn spk" href="{mail}">Email me to speak</a></div>
-<div class="mid rv"><h2>Need a speaker?</h2><p class="lead">I&rsquo;m available for in-person events, virtual events, and corporate training.</p></div>
+<div class="pic rv">{tilt("l", "electra-headshot-frame", "Electra J. Davis, headshot", "Photo")}</div>
+<div class="mid rv"><h2>Need a speaker?</h2><p class="lead">I&rsquo;m available for in-person events, virtual events, and corporate training.</p><a class="btn spk" href="{mail}">Email me to speak</a></div>
 </div></section>
 <section class="band duo" aria-label="Where I have spoken and what attendees say"><div class="wrap">
 <div data-car data-bleed data-dir="right" role="group" aria-labelledby="where">

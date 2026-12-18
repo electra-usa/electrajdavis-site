@@ -139,7 +139,7 @@ section.wrap,.band{padding-block:clamp(4rem,9vw,7.5rem)}
 
 /* Speaking: need a speaker, with two tilted photos */
 .ask{display:grid;grid-template-columns:1fr minmax(0,1.25fr) 1fr;align-items:center;gap:clamp(1rem,3vw,3rem)}
-.ask.one{grid-template-columns:minmax(0,220px) minmax(0,1fr);max-width:820px;margin-inline:auto;gap:clamp(1.5rem,5vw,5rem)}.ask.one .mid{text-align:left}.ask.one .pic{display:flex;flex-direction:column;align-items:center;gap:1.6rem}.ask.one .pic .tilt{width:100%}.btn.spk{margin:0;white-space:nowrap}.btn.spk:hover{background:#e0cdb4;border-color:#e0cdb4;color:var(--ink)}.ask.one .mid p{margin-inline:0}
+.ask.one{grid-template-columns:minmax(0,220px) minmax(0,1fr);max-width:820px;margin-inline:auto;gap:clamp(1.5rem,5vw,5rem)}.ask.one .mid{text-align:left}.ask.one .pic{display:flex;flex-direction:column;align-items:center;gap:1.6rem}.ask.one .pic .tilt{width:100%}.btn.spk{margin-top:1.4rem;white-space:nowrap}.btn.spk:hover{background:#e0cdb4;border-color:#e0cdb4;color:var(--ink)}.ask.one .mid p{margin-inline:0}
 .ask .mid{text-align:center}.ask .mid h2{font-size:clamp(2.4rem,5.6vw,4.6rem)}.ask .mid p{margin-inline:auto}
 .tilt{margin:0;border-radius:22px;overflow:hidden;background:var(--sand);aspect-ratio:4/5;box-shadow:0 24px 50px -18px rgba(30,20,10,.45);transition:transform .6s cubic-bezier(.22,1,.36,1),box-shadow .6s;will-change:transform}
 .tilt.l{transform:rotate(-4deg)}.tilt.r{transform:perspective(900px) rotateY(-14deg) rotate(4deg)}
@@ -225,7 +225,7 @@ h2{font-size:1.55rem}.statement{font-size:1.7rem}.lead{font-size:1.02rem;margin-
 .row{padding-block:1.4rem}.car-head h2{font-size:1.6rem}.car-head{margin-bottom:1rem}
 .card{padding:1.5rem 1.25rem;border-radius:24px}.poster .ev{font-size:1.5rem}.poster .face{padding:1.25rem 1.4rem}
 .kit article{padding:1.25rem}.btn,.iri{font-size:.88rem}
-.fork{padding-bottom:2.06rem!important}.about{padding-top:2.06rem!important}.ask .mid h2{font-size:1.5rem}.ask.one .mid .lead{font-size:.92rem;margin-top:.5rem}.btn.spk{font-size:.78rem;padding:.5rem .8rem}
+.fork{padding-bottom:2.06rem!important}.about{padding-top:2.06rem!important}.ask .mid h2{font-size:1.5rem}.ask.one .mid .lead{font-size:.92rem;margin-top:.5rem}.btn.spk{font-size:.8rem;padding:.5rem .85rem;margin-top:.9rem}
 .card{padding:1.15rem 1.1rem;border-radius:20px}.card .q{font-size:.9rem}.duo .card:not(.poster){padding:1rem 1.1rem;border-radius:20px}.duo .card .q{font-size:.82rem;line-height:1.45}.duo .card .who{font-size:.8rem}.poster .ev{font-size:1.25rem}.poster .face,.poster .talk{padding:1rem 1.1rem}.poster .talk b{font-size:1.02rem}.jump a{font-size:.8rem;padding:.32rem .7rem}
 .side{font-size:1.02rem;line-height:1.36rem;padding:.8rem .9rem .7rem 1.9rem;background:linear-gradient(90deg,transparent 1.35rem,rgba(91,68,51,.45) 1.35rem,rgba(91,68,51,.45) calc(1.35rem + 1.5px),transparent calc(1.35rem + 1.5px)),repeating-linear-gradient(180deg,transparent 0,transparent calc(1.36rem - 1px),rgba(100,105,115,.28) calc(1.36rem - 1px),rgba(100,105,115,.28) 1.36rem),#f7f1e3;background-position:0 0,0 .8rem}
 .side h3{font-size:1.36rem;line-height:1.36rem}
