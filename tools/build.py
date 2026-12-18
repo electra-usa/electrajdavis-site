@@ -115,7 +115,7 @@ home = f'''<section class="stage" aria-label="Introduction">
 <div class="door dark"><h3>I&rsquo;m here for consulting work</h3><p>Go to my business consulting side, Stractical.AI.</p><a class="iri" href="./consulting/">Take me to consulting <span class="arr" aria-hidden="true">&rarr;</span></a></div></div></section>
 <section id="look" class="wrap rows rv">
 <a class="row" href="./projects/"><h2>Projects</h2><p>Here&rsquo;s what I&rsquo;ve built, including what&rsquo;s finished and what&rsquo;s still a demo.</p><span class="go">See the projects</span></a>
-<a class="row" href="./cv/"><h2>CV</h2><p>I spent 20+ years in Army operations, then finished an MBA in 2026. Download my CV.</p><span class="go">Get my CV</span></a>
+<a class="row" href="./cv/"><h2>CV</h2><p>I spent 20+ years in Army operations, then finished an MBA in 2026. Download my CV or my resume.</p><span class="go">Get my CV</span></a>
 <a class="row" href="./speaking/"><h2>Speaking</h2><p>Need a speaker? I talk about AI that runs the back office, and what has to be in place before it can.</p><span class="go">See my talks</span></a>
 </section>
 <section class="band"><div class="wrap cols rv"><h2>About Electra</h2><p class="bio">{esc(FULL_BIO)}</p></div></section>
@@ -280,13 +280,13 @@ JOBS = [
 ]
 cv = stage("CV", "20+ years in operations. MBA, Data Analytics and Marketing.", "../") + f'''
 <section class="wrap"><div class="cvgrid">
-<div class="rv"><h2>The dates and numbers are all in the download.</h2><p class="lead">Take the full CV if you want everything.</p>
-<div class="stack"><a class="btn big" href="../assets/Electra-Davis-CV.pdf" download>Download my CV <span class="arr down" aria-hidden="true">&darr;</span></a></div></div>
+<div class="rv"><h2>The dates and numbers are all in the download.</h2><p class="lead">Take the full CV if you want everything, or the two-page resume if you want the short version.</p>
+<div class="stack"><a class="btn big" href="../assets/Electra-Davis-CV.pdf" download>Download my CV <span class="arr down" aria-hidden="true">&darr;</span></a><a class="btn big ghost" href="../assets/Electra-Davis-Resume.pdf" download>Download my resume <span class="arr down" aria-hidden="true">&darr;</span></a></div></div>
 <div class="exp rv" aria-label="Experience timeline"><span class="chip"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="2.5" width="11" height="10" rx="2"/><path d="M1.5 6h11M4.5 1v3M9.5 1v3"/></svg>Experience</span>
 <div class="tl"><ol class="tl-list">{"".join(f'<li class="tl-item"><b>{esc(t)}</b><span>{esc(o)}</span><span>{esc(d)}</span></li>' for t, o, d in JOBS)}</ol></div></div>
 </div></section>'''
 occ = [{"@type": "OrganizationRole", "roleName": t, "description": o + ", " + d} for t, o, d in JOBS if "U.S. Army" in o or "Independent" in o]
-write("cv/index.html", page("/cv/", "CV | Electra J. Davis, MBA", "Download the CV of Electra J. Davis, MBA: 20+ years in U.S. Army operations, an MBA in Data Analytics and Marketing from Tulane, and hands-on AI and automation work.", cv,
+write("cv/index.html", page("/cv/", "CV and resume | Electra J. Davis, MBA", "Download the CV or resume of Electra J. Davis, MBA: 20+ years in U.S. Army operations, an MBA in Data Analytics and Marketing from Tulane, and hands-on AI and automation work.", cv,
   [dict(PERSON, hasOccupation=occ), WEBSITE, crumbs("CV", "/cv/"), {"@type": "ProfilePage", "url": SITE + "/cv/", "dateModified": TODAY, "mainEntity": {"@id": SITE + "/#electra"}}], "../", nav="cv", og_type="profile"))
 
 # ---------------------------------------------------------------- CONSULTING
@@ -331,7 +331,7 @@ Based in New Orleans, LA. Contact: {EMAIL}
 
 ## Pages
 - [Projects]({SITE}/projects/): custom skills, plugins and workflows, real estate analysis tools and home staging systems, each marked live, demo or in progress
-- [CV]({SITE}/cv/): CV download, with an experience timeline
+- [CV]({SITE}/cv/): CV and resume downloads, with an experience timeline
 - [Speaking]({SITE}/speaking/): where she has spoken, what attendees say, and a press kit with bios, fast facts, talk topics and a headshot
 - [Consulting]({SITE}/consulting/): Electra Davis Consulting, AI and automation for service businesses with teams under 50. Stractical.AI is its consulting brand.
 
