@@ -11,7 +11,7 @@ Based in New Orleans, LA. Contact: electra@simplifies.systems
 
 ## Pages
 - [Projects](https://electrajdavis.me/projects/): custom skills, plugins and workflows, real estate analysis tools and home staging systems, each marked live, demo or in progress
-- [Work History](https://electrajdavis.me/cv/): resume download, with an experience timeline
+- [Work History](https://electrajdavis.me/cv/): resume download and career numbers
 - [Speaking](https://electrajdavis.me/speaking/): where she has spoken, what attendees say, and a press kit with bios, fast facts, talk topics and a headshot
 - [Consulting](https://electrajdavis.me/consulting/): Electra Davis Consulting, AI and automation for service businesses with teams under 50. Stractical.AI is its consulting brand.
 
