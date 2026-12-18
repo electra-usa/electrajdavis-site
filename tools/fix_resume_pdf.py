@@ -35,6 +35,20 @@ def wrap(t, width):
         else: cur = (cur + " " + w).strip()
     return out_ + [cur]
 
+def base_above(pn, y):
+    bs = [l["spans"][0]["origin"][1] for b in src[pn].get_text("dict")["blocks"] for l in b.get("lines", []) if "".join(s["text"] for s in l["spans"]).strip()]
+    return max(v for v in bs if v < y - 1)
+
+def splice(p, l, old, new, bold=False):
+    """Swap one word in a line, keeping the rest of the line's original type (moved sideways as needed)."""
+    ws = [w for w in src[p.pn].get_text("words") if abs(w[1] - l["top"]) < 1]; i = [w[4] for w in ws].index(old)
+    w, nxt = ws[i], ws[i + 1]; p.keep_to(l["top"] - 1.0); y0, y1 = p.y, l["base"] + DESC
+    piece(p.dst, p.pn, (0, y0, w[0] - 1.2, y1), dy=p.dy)
+    text(p.dst, w[0], l["base"] + p.dy, new, bold=bold)
+    gap = nxt[0] - w[2]; dx = w[0] + M[bold].text_length(new, 11) + gap - nxt[0]
+    assert l["x1"] + dx <= RIGHT + 0.5, "line would run past the right margin"
+    piece(p.dst, p.pn, (nxt[0] - gap / 2, y0, W, y1), dx=dx, dy=p.dy); p.y = y1
+
 class Page:
     """Walk an original page top to bottom: keep(), replace a line, or skip a block."""
     def __init__(self, pn):
@@ -58,6 +72,7 @@ p = Page(0)
 l = find(0, "816.835.9828"); p.replace(l, [l["text"].replace(" | 816.835.9828", "").strip()], centered=True)
 l = find(0, ">1,000+");      p.replace(l, [l["text"].replace("and  >1,000+", "and >1,000").rstrip()])
 l = find(0, "new tools.");   p.replace(l, ["new tools. Google Cloud Certified Generative AI Leader."])
+splice(p, find(0, "Built and test"), "test", "tested")
 l = find(0, "Claudel");      p.replace(l, [l["text"].replace("Claudel", "Claude").rstrip()])
 p.finish()
 
@@ -65,15 +80,12 @@ p.finish()
 p = Page(1)
 svc = find(1, "SERVICE & LEADERSHIP"); cert = find(1, "CERTIFICATIONS & LEADERSHIP FRAMEWORKS")
 p.keep_to(svc["top"] - 1.4); p.skip_to(cert["top"] - 1.0)             # remove the Service & Leadership section
-# heading: keep "CERTIFICATIONS &" and "FRAMEWORKS" from the original, set "PROFESSIONAL" between them
-words = {w[4]: w for w in src[1].get_text("words") if abs(w[1] - cert["top"]) < 1}
-lead, fw = words["LEADERSHIP"], words["FRAMEWORKS"]; y0, y1 = p.y, cert["base"] + DESC
-piece(p.dst, 1, (0, y0, lead[0] - 1.2, y1), dy=p.dy)
-text(p.dst, lead[0], cert["base"] + p.dy, "PROFESSIONAL", bold=True)
-gap = fw[0] - lead[2]; dx = lead[0] + M[True].text_length("PROFESSIONAL", 11) + gap - fw[0]
-piece(p.dst, 1, (fw[0] - gap / 2, y0, W, y1), dx=dx, dy=p.dy); p.y = y1
+ind = find(0, "INDEPENDENT BUSINESS & AI PROJECTS"); G = ind["base"] - base_above(0, ind["base"])   # the usual space above a section heading
+p.dy += G - ((cert["base"] + p.dy) - base_above(1, svc["base"]))      # match it above Certifications
+splice(p, cert, "LEADERSHIP", "PROFESSIONAL", bold=True)
 l = find(1, "Exam Scheduled Late November")
 p.replace(l, ["Certified Google Generative AI Leader (December 2026)", "(Exam Scheduled January 2027) PMP Certification", "Agile and Scrum Frameworks (Familiar)"], old_lines=2)
+p.keep_to(p.y + 0.2); p.dy += 6.0                                      # a little more space between the Agile line and Skills & Software
 ops3 = find(1, "in-the-loop guardrails)"); last = find(1, "management", exact=True)   # last = the lone last line of the paragraph
 assert abs(last["base"] - ops3["base"] - 13.3) < 0.2
 tail = wrap("management, risk management through platform agnostic knowledge management systems, adult education leader", RIGHT - LEFT)
@@ -82,4 +94,4 @@ l = find(1, "Claude (Custom Skills)"); p.replace(l, [l["text"].replace("Claude (
 p.finish()
 out.set_metadata({"title": "Electra Davis, MBA - Resume", "author": "Electra Davis"})
 out.save(OUT, garbage=4, deflate=True)
-print("skills tail lines:", tail)
+print("usual gap", round(G, 1), "| skills tail lines:", tail)
