@@ -165,7 +165,7 @@ speaking = stage("Speaking", "In-person events. Virtual events. Corporate traini
 </div></section>
 <section class="band duo" aria-label="Where I have spoken and what attendees say"><div class="wrap">
 <div data-car data-bleed data-dir="right" role="group" aria-labelledby="where">
-<div class="car-head rv"><h2 id="where">Where I&rsquo;ve <em>spoken</em></h2><p>Press a card to pause it.</p></div>
+<div class="car-head rv"><h2 id="where">Where I&rsquo;ve <em>spoken</em></h2></div>
 <div class="car rv"><div class="track">{"".join(poster(e) for e in EVENTS)}</div></div>
 </div>
 <div data-car data-bleed role="group" aria-labelledby="say">
