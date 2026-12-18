@@ -73,9 +73,9 @@ def page(path, title, desc, body, graph, r, body_class="", og_type="website", ex
 </main>
 <footer>
 <div class="wrap foot">
-<div><p class="biz">Electra Davis Consulting</p><p>New Orleans, LA<br><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
+<div><p class="biz">Electra Davis Consulting</p><p>Kenner, LA (New Orleans Metro)<br><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
 <ul><li><a href="https://linkedin.com/in/electrajdavis">LinkedIn</a></li><li><a href="https://www.skool.com/invisible-links-and-workflows/">Skool community</a></li><li><a href="{r}consulting/">Consulting</a></li><li><a href="{r}privacy/">Privacy policy</a></li></ul>
-<p class="fine">&copy; 2026 Electra Davis Consulting and Electra Simplifies Systems. Stractical.AI is a brand of Electra Davis Consulting.</p>
+<p class="fine">&copy; 2026 Electra Davis Consulting. Stractical.AI is a brand of Electra Davis Consulting.</p>
 </div>
 </footer>
 <script src="{r}assets/site.js" defer></script>
