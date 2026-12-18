@@ -45,6 +45,23 @@ if('IntersectionObserver' in window&&!reduced){
   else if(auto)setInterval(function(){if(!paused&&!held&&!document.hidden)go(right?-1:1)},3000);
 });
 
+/* number cards: each row glides and loops; a number counts up each time its card comes into view */
+[].forEach.call(document.querySelectorAll('.srow'),function(row){
+  var track=row.querySelector('.strack'),orig=[].slice.call(track.children);
+  function fmt(v){return Math.round(v).toLocaleString('en-US')}
+  function tick(card){[].forEach.call(card.querySelectorAll('[data-to]'),function(el){var to=+el.getAttribute('data-to'),t0=null;if(reduced){el.textContent=fmt(to);return}
+    requestAnimationFrame(function f(t){if(t0===null)t0=t;var k=Math.min(1,(t-t0)/1400);el.textContent=fmt(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})})}
+  if(reduced){row.style.overflowX='auto';return}
+  for(var k=0;k<2;k++)orig.forEach(function(c){var d=c.cloneNode(true);d.setAttribute('aria-hidden','true');track.appendChild(d)});
+  var right=row.getAttribute('data-dir')==='right',span=0,x=0,paused=false,last=0;
+  function measure(){span=track.children[orig.length].offsetLeft-track.children[0].offsetLeft}
+  measure();addEventListener('resize',measure);
+  row.addEventListener('mouseenter',function(){paused=true});row.addEventListener('mouseleave',function(){paused=false});
+  row.addEventListener('pointerup',function(e){if(e.pointerType!=='mouse')paused=!paused});
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)tick(e.target)})},{root:null,threshold:.6});[].forEach.call(track.children,function(c){io.observe(c)})}
+  requestAnimationFrame(function step(t){var dt=Math.min(50,t-(last||t));last=t;if(!paused&&span){x+=(right?-1:1)*32*dt/1000;if(x>=span)x-=span;if(x<0)x+=span;track.style.transform='translateX('+(-x-span*(right?0:0))+'px)'}requestAnimationFrame(step)});
+});
+
 /* experience timeline: the list drifts upward and loops */
 [].forEach.call(document.querySelectorAll('.tl-list'),function(list){
   if(reduced){list.parentNode.style.overflowY='auto';return}

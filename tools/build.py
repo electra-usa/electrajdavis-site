@@ -279,12 +279,37 @@ JOBS = [
   ("BS, Business Administration", "Charter Oak State College", "2016"),
   ("Operations, learning and people leadership roles", "U.S. Army, United States and overseas", "2001 to 2016"),
 ]
+# Career numbers. Each card: label, then one or two (value, prefix, suffix, unit) tickers. Sources are noted per card.
+def num(v, pre="", suf="", unit=""):
+    return f'<span class="n"><b><span class="pre">{pre}</span><span data-to="{v}">{v:,}</span><span class="suf">{suf}</span></b>' + (f'<i>{unit}</i>' if unit else '') + '</span>'
+def stat(label, *nums):
+    return f'<article class="stat{" two" if len(nums) > 1 else ""}"><div class="nums">{"".join(num(*n) for n in nums)}</div><p>{label}</p></article>'
+STATS_A = [
+  stat("Large-scale organizational change", (2, "", "", "instances"), (6, "", "", "years")),          # her figures
+  stat("Years of project management", (13,)),                                                        # her figure
+  stat("Concurrent multi-stakeholder initiatives managed", (8, "", "+")),                             # resume
+  stat("Dispersed teams coordinated across the U.S.", (6, "", "", "locations"), (4, "", "", "time zones")),  # resume
+  stat("Standard operating procedures written during a restructuring", (21,)),                        # resume
+  stat("Certification program budget reconciled", (900, "$", "K")),                                   # resume
+]
+STATS_B = [
+  stat("Hours of hands-on building with AI", (1000, "", "+")),                                        # resume
+  stat("Adults trained in person", (967, "", "+")),                                                   # her figure
+  stat("Enterprise modernization rollouts supported", (2, "", "x")),                                  # resume wording
+  stat("Years in trusted advisor roles to senior leaders", (5,)),                                     # Aug 2018 to Jun 2023, to confirm
+  stat("Hours of manual admin removed from one product launch", (28,)),                               # resume
+  stat("Years in U.S. Army operations", (20, "", "+")),                                               # resume
+]
 cv = stage("Work History", "20+ years in operations. MBA, Data Analytics and Marketing.", "../") + f'''
-<section class="wrap"><div class="cvgrid">
-<div class="rv"><h2>My resume</h2><p class="lead">Two pages, as a PDF.</p>
-<div class="stack"><a class="btn big" href="../assets/Electra-Davis-Resume.pdf" download>Download my resume <span class="arr down" aria-hidden="true">&darr;</span></a></div></div>
+<section class="whsec" aria-label="Career numbers and experience">
+<div class="stats rv" aria-label="Career numbers">
+<div class="srow"><div class="strack">{"".join(STATS_A)}</div></div>
+<div class="srow" data-dir="right"><div class="strack">{"".join(STATS_B)}</div></div>
+</div>
+<div class="whside">
 <div class="exp rv" aria-label="Experience timeline"><span class="chip"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="2.5" width="11" height="10" rx="2"/><path d="M1.5 6h11M4.5 1v3M9.5 1v3"/></svg>Experience</span>
 <div class="tl"><ol class="tl-list">{"".join(f'<li class="tl-item"><b>{esc(t)}</b><span>{esc(o)}</span><span>{esc(d)}</span></li>' for t, o, d in JOBS)}</ol></div></div>
+<a class="btn big rv" href="../assets/Electra-Davis-Resume.pdf" download>Download My Resume <span class="arr down" aria-hidden="true">&darr;</span></a>
 </div></section>'''
 occ = [{"@type": "OrganizationRole", "roleName": t, "description": o + ", " + d} for t, o, d in JOBS if "U.S. Army" in o or "Independent" in o]
 write("cv/index.html", page("/cv/", "Work history and resume | Electra J. Davis, MBA", "Download the resume of Electra J. Davis, MBA: 20+ years in U.S. Army operations, an MBA in Data Analytics and Marketing from Tulane, and hands-on AI and automation work.", cv,
