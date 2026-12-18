@@ -25,7 +25,7 @@ WEBSITE = {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name"
 def crumbs(name, path):
     return {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": name, "item": SITE + path}]}
 
-IRI = '<a class="iri" href="{r}consulting/">Oops, I&rsquo;m looking for Consulting. <span class="arr" aria-hidden="true">&rarr;</span></a>'
+IRI = '<a class="iri" href="{r}consulting/">{label} <span class="arr" aria-hidden="true">&rarr;</span></a>'
 ARROWS = '<div class="car-nav rv"><button class="prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button class="next" type="button" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>'
 
 def page(path, title, desc, body, graph, r, body_class="", og_type="website", extra_head="", scripts="", nav=None, noindex=False):
@@ -86,7 +86,7 @@ def page(path, title, desc, body, graph, r, body_class="", og_type="website", ex
 def stage(word, tagline, r):
     return f'''<section class="stage page" aria-label="{esc(word)}">
 <h1 class="hero-heading">{esc(word)}</h1>
-<div class="page-meta"><p class="tagline">{tagline}</p>{IRI.format(r=r)}</div>
+<div class="page-meta"><p class="tagline">{tagline}</p>{IRI.format(r=r, label="Go to the consulting page instead")}</div>
 </section>'''
 
 def write(rel, text):
@@ -105,18 +105,18 @@ home = f'''<section class="stage" aria-label="Introduction">
 <img id="faceFallback" crossorigin="anonymous" src="./assets/face/rest-640.webp" width="640" height="640" alt="Illustrated portrait of Electra J. Davis, smiling, with short curly blond hair">
 <canvas id="faceGl" aria-hidden="true"></canvas>
 </div></div>
-<div class="hero-meta"><p class="tagline">Career Operations Leader. Specialist in &ldquo;Boring&rdquo; AI and Platform Agnostic Knowledge Management Systems.</p>{IRI.format(r="./")}</div>
+<div class="hero-meta"><p class="tagline">Career Operations Leader. Specialist in &ldquo;Boring&rdquo; AI and Platform Agnostic Knowledge Management Systems.</p>{IRI.format(r="./", label="Oops, I&rsquo;m looking for Consulting.")}</div>
 </section>
 <section class="intro wrap rv"><p class="statement">&ldquo;Boring&rdquo; AI specialist and experienced organizational transformation leader <span class="since">who&rsquo;s been doing workforce efficiency and operations since carbon paper and triplicate documentation.</span></p>
 <p class="lead sub">Now I use AI and automation to help things run more efficiently.</p></section>
 <section class="fork wrap" aria-labelledby="q"><h2 id="q" class="rv">What brings you here?</h2>
 <div class="doors rv"><div class="door"><h3>I&rsquo;m here to find out more about Electra.</h3><p>See my projects, my work history and my talks.</p><a class="btn" href="#look">Stay and look around <span class="arr down" aria-hidden="true">&darr;</span></a></div>
-<div class="door dark"><h3>I&rsquo;m here for consulting work.</h3><p>Go to my business consulting side, Stractical.AI.</p><a class="iri" href="./consulting/">Take me to consulting <span class="arr" aria-hidden="true">&rarr;</span></a></div></div></section>
+<div class="door dark"><h3>I need Electra to do some work for me.</h3><p>Learn more about how Electra can help with business consulting and AI-powered automation and integration.</p><a class="iri" href="./consulting/">Take me to consulting <span class="arr" aria-hidden="true">&rarr;</span></a></div></div></section>
 <section id="look" class="wrap about rv"><p class="lead">An Army retiree with 20+ years in operations and an MBA in Data Analytics and Marketing, I specialize in operations and back-office automation, data-informed decision making, and risk management through knowledge management.</p>
 <div class="rows">
 <a class="row" href="./projects/"><h2>Projects</h2><p>Here&rsquo;s what I&rsquo;ve built, including what&rsquo;s finished and what&rsquo;s still a demo.</p><span class="go">See the projects</span></a>
-<a class="row" href="./cv/"><h2>Work History</h2><p>I spent 20+ years in Army operations, then finished an MBA in 2026. Download my CV or my resume.</p><span class="go">See my work history</span></a>
-<a class="row" href="./speaking/"><h2>Speaking</h2><p>Need a speaker? I talk about AI that runs the back office, and what has to be in place before it can. My bios and press kit are there too.</p><span class="go">See my talks</span></a>
+<a class="row" href="./cv/"><h2>Work History</h2><p>I spent 20+ years in Army operations, then finished an MBA in 2026. Download my resume.</p><span class="go">See my work history</span></a>
+<a class="row" href="./speaking/"><h2>Speaking/About</h2><p>Need a speaker? I talk about AI that runs the back office, and what has to be in place before it can. My bios and press kit are there too.</p><span class="go">See my talks</span></a>
 </div></section>'''
 home_head = '''<!-- FACEBOOK DOMAIN VERIFICATION: paste Meta's tag on the next line (home page only) -->
 <link rel="preload" href="./assets/face/rest-640.webp" as="image" type="image/webp" crossorigin media="(max-width:759px)">
@@ -165,7 +165,7 @@ speaking = stage("Speaking", "In-person events. Virtual events. Corporate traini
 </div></section>
 <section class="band duo" aria-label="Where I have spoken and what attendees say"><div class="wrap">
 <div data-car data-dir="right" role="group" aria-labelledby="where">
-<div class="car-head rv"><h2 id="where">Where I&rsquo;ve <em>spoken</em></h2><p>Press a card to pause it. Summit cards show my talk.</p></div>
+<div class="car-head rv"><h2 id="where">Where I&rsquo;ve <em>spoken</em></h2><p>Press a card to pause it.</p></div>
 <div class="car rv"><div class="track">{"".join(poster(e) for e in EVENTS)}</div></div>
 </div>
 <div data-car role="group" aria-labelledby="say">
@@ -175,25 +175,26 @@ speaking = stage("Speaking", "In-person events. Virtual events. Corporate traini
 </div></section>
 <section class="wrap" aria-labelledby="press"><div>
 <h2 id="press" class="rv">Press and media kit</h2><p class="lead rv">For event hosts, podcasters and journalists. Copy what you need.</p>
+<nav class="jump rv" aria-label="Jump to a part of the press kit"><a href="#k-one">One-liner</a><a href="#k-short">Short bio</a><a href="#k-medium">Medium bio</a><a href="#k-long">Long bio</a><a href="#k-facts">Fast facts</a><a href="#k-topics">Talk topics</a><a href="#k-headshot">Headshot</a><a href="#k-contact">Contact</a></nav>
 <div class="kit rv">
-<article><h3>One-line bio</h3><p id="b0">{esc(ONE_LINE)}</p><button class="btn ghost" type="button" data-copy="b0">Copy one-liner</button></article>
-<article><h3>Short bio <small>under 300 characters</small></h3><p id="b2">{esc(SHORT_BIO)}</p><button class="btn ghost" type="button" data-copy="b2">Copy short bio</button></article>
-<article><h3>Medium bio <small>under 750 characters</small></h3><p id="b3">{esc(MID_BIO)}</p><button class="btn ghost" type="button" data-copy="b3">Copy medium bio</button></article>
-<article><h3>Long bio <small>166 words</small></h3><p id="b1">{esc(FULL_BIO)}</p><button class="btn ghost" type="button" data-copy="b1">Copy long bio</button></article>
-<article><h3>Fast facts</h3><ul>
+<article id="k-one"><h3>One-line bio</h3><p id="b0">{esc(ONE_LINE)}</p><button class="btn ghost" type="button" data-copy="b0">Copy one-liner</button></article>
+<article id="k-short"><h3>Short bio <small>under 300 characters</small></h3><p id="b2">{esc(SHORT_BIO)}</p><button class="btn ghost" type="button" data-copy="b2">Copy short bio</button></article>
+<article id="k-medium"><h3>Medium bio <small>under 750 characters</small></h3><p id="b3">{esc(MID_BIO)}</p><button class="btn ghost" type="button" data-copy="b3">Copy medium bio</button></article>
+<article id="k-long"><h3>Long bio <small>166 words</small></h3><p id="b1">{esc(FULL_BIO)}</p><button class="btn ghost" type="button" data-copy="b1">Copy long bio</button></article>
+<article id="k-facts"><h3>Fast facts</h3><ul>
 <li>U.S. Army retiree with 20+ years in operations</li>
 <li>MBA in Data Analytics and Marketing, Tulane University, 2026</li>
 <li>Google Cloud Certified Generative AI Leader</li>
 <li>Founder of Electra Simplifies Systems and Electra Davis Consulting</li>
 <li>Runs the Skool community Invisible Links and Workflows</li>
 <li>Based in New Orleans, LA</li></ul></article>
-<article><h3>Talk topics</h3><ul>
+<article id="k-topics"><h3>Talk topics</h3><ul>
 <li>4 Never-Included-in-Other-Builds Files in My Business Brain That Make My AI Need Less Babysitting</li>
 <li>Dollface, You&rsquo;ve Got an AI Staff. So Why Are You Still the Head Butler?</li>
 <li>Gaslighting, Backup Brains &amp; ADHD Founder Success</li>
 <li>The Type-A, Free-Spirit Run Business</li></ul></article>
-<article><h3>Headshot</h3><div class="shot"><img src="../assets/electra-davis-headshot.jpg" alt="Headshot of Electra J. Davis" loading="lazy" width="320" height="320"><p style="margin:0"><a href="../assets/electra-davis-headshot.jpg" download>Download the headshot</a></p></div></article>
-<article><h3>Contact</h3><p>For speaking, podcast and media requests, email <a href="mailto:{EMAIL}">{EMAIL}</a> or message me on <a href="https://linkedin.com/in/electrajdavis">LinkedIn</a>.</p></article>
+<article id="k-headshot"><h3>Headshot</h3><div class="shot"><img src="../assets/electra-davis-headshot.jpg" alt="Headshot of Electra J. Davis" loading="lazy" width="320" height="320"><p style="margin:0"><a href="../assets/electra-davis-headshot.jpg" download>Download the headshot</a></p></div></article>
+<article id="k-contact"><h3>Contact</h3><p>For speaking, podcast and media requests, email <a href="mailto:{EMAIL}">{EMAIL}</a> or message me on <a href="https://linkedin.com/in/electrajdavis">LinkedIn</a>.</p></article>
 </div></div></section>'''
 ev_ld = [{"@type": "Event", "name": e["ev"], "startDate": e["start"], **({"endDate": e["end"]} if e.get("end") else {}), "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
           "location": {"@type": "VirtualLocation", "url": SITE + "/speaking/"}, "performer": {"@id": SITE + "/#electra"}, "description": "Electra J. Davis's talk: " + html.unescape(e["talk"])} for e in EVENTS]
@@ -279,13 +280,13 @@ JOBS = [
 ]
 cv = stage("Work History", "20+ years in operations. MBA, Data Analytics and Marketing.", "../") + f'''
 <section class="wrap"><div class="cvgrid">
-<div class="rv"><h2>The dates and numbers are all in the download.</h2><p class="lead">Take the full CV if you want everything, or the two-page resume if you want the short version.</p>
-<div class="stack"><a class="btn big" href="../assets/Electra-Davis-CV.pdf" download>Download my CV <span class="arr down" aria-hidden="true">&darr;</span></a><a class="btn big ghost" href="../assets/Electra-Davis-Resume.pdf" download>Download my resume <span class="arr down" aria-hidden="true">&darr;</span></a></div></div>
+<div class="rv"><h2>My resume</h2><p class="lead">Two pages, as a PDF.</p>
+<div class="stack"><a class="btn big" href="../assets/Electra-Davis-Resume.pdf" download>Download my resume <span class="arr down" aria-hidden="true">&darr;</span></a></div></div>
 <div class="exp rv" aria-label="Experience timeline"><span class="chip"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="2.5" width="11" height="10" rx="2"/><path d="M1.5 6h11M4.5 1v3M9.5 1v3"/></svg>Experience</span>
 <div class="tl"><ol class="tl-list">{"".join(f'<li class="tl-item"><b>{esc(t)}</b><span>{esc(o)}</span><span>{esc(d)}</span></li>' for t, o, d in JOBS)}</ol></div></div>
 </div></section>'''
 occ = [{"@type": "OrganizationRole", "roleName": t, "description": o + ", " + d} for t, o, d in JOBS if "U.S. Army" in o or "Independent" in o]
-write("cv/index.html", page("/cv/", "Work history, CV and resume | Electra J. Davis, MBA", "Download the CV or resume of Electra J. Davis, MBA: 20+ years in U.S. Army operations, an MBA in Data Analytics and Marketing from Tulane, and hands-on AI and automation work.", cv,
+write("cv/index.html", page("/cv/", "Work history and resume | Electra J. Davis, MBA", "Download the resume of Electra J. Davis, MBA: 20+ years in U.S. Army operations, an MBA in Data Analytics and Marketing from Tulane, and hands-on AI and automation work.", cv,
   [dict(PERSON, hasOccupation=occ), WEBSITE, crumbs("Work History", "/cv/"), {"@type": "ProfilePage", "url": SITE + "/cv/", "dateModified": TODAY, "mainEntity": {"@id": SITE + "/#electra"}}], "../", nav="cv", og_type="profile"))
 
 # ---------------------------------------------------------------- CONSULTING
@@ -330,7 +331,7 @@ Based in New Orleans, LA. Contact: {EMAIL}
 
 ## Pages
 - [Projects]({SITE}/projects/): custom skills, plugins and workflows, real estate analysis tools and home staging systems, each marked live, demo or in progress
-- [CV]({SITE}/cv/): CV and resume downloads, with an experience timeline
+- [Work History]({SITE}/cv/): resume download, with an experience timeline
 - [Speaking]({SITE}/speaking/): where she has spoken, what attendees say, and a press kit with bios, fast facts, talk topics and a headshot
 - [Consulting]({SITE}/consulting/): Electra Davis Consulting, AI and automation for service businesses with teams under 50. Stractical.AI is its consulting brand.
 
