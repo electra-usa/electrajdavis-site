@@ -6,7 +6,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 "Open Sans",Arial,sans-serif;overflow-x:hidden}
-.wrap{max-width:76rem;margin-inline:auto;padding-inline:var(--pad)}
+.wrap{max-width:96rem;margin-inline:auto;padding-inline:var(--pad)}
 h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
 h2{font-size:clamp(1.8rem,3.6vw,2.9rem)}
 h3{font-size:1.15rem;line-height:1.35;margin:0}
@@ -53,16 +53,16 @@ em.serif,.serif{font-family:"Times New Roman",Times,Georgia,serif;font-style:ita
 @keyframes fadein{from{opacity:0}to{opacity:1}}
 
 /* Consulting button: gradient from the blonde in the portrait hair to tan, no dark brown */
-.iri{position:relative;display:inline-flex;align-items:center;gap:.6em;padding:.95rem 1.55rem;border-radius:999px;color:var(--ink);font:700 .95rem/1.25 "Open Sans",Arial,sans-serif;text-decoration:none;background:linear-gradient(100deg,#e0cdb4 0%,#c6a587 100%);border:0;transition:filter .25s ease,transform .25s ease}
+.iri{position:relative;display:inline-flex;align-items:center;gap:.6em;padding:calc(.62rem + 1.5px) calc(1.2rem + 1.5px);border-radius:999px;color:var(--ink);font:600 .9rem/1.2 "Open Sans",Arial,sans-serif;letter-spacing:.01em;text-decoration:none;background:linear-gradient(100deg,#e0cdb4 0%,#c6a587 100%);border:0;transition:filter .25s ease,transform .25s ease}
 .iri:hover{filter:brightness(1.06);transform:translateY(-2px)}
 .iri:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 6px #fff}
 .iri .arr{display:inline-block;transition:transform .25s ease}.iri:hover .arr{transform:translateX(4px)}
 
 /* Buttons */
-.btn{display:inline-flex;align-items:center;gap:.6em;margin-top:1.5rem;background:var(--ink);color:#fff;font:700 1rem/1.3 "Open Sans",Arial,sans-serif;padding:.95rem 1.5rem;border:2px solid var(--ink);border-radius:999px;text-decoration:none;cursor:pointer;overflow-wrap:anywhere;transition:background .2s,color .2s}
+.btn{display:inline-flex;align-items:center;gap:.6em;margin-top:1.5rem;background:var(--ink);color:#fff;font:600 .9rem/1.2 "Open Sans",Arial,sans-serif;letter-spacing:.01em;padding:.62rem 1.2rem;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;cursor:pointer;overflow-wrap:anywhere;transition:background .2s,color .2s}
 .btn:hover{background:var(--brown);border-color:var(--brown)}
 .btn.ghost{background:transparent;color:var(--ink)}.btn.ghost:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
-.btn.big{font-size:1.1rem;padding:1.1rem 1.8rem}
+.btn.big{font-size:.95rem;padding:.72rem 1.4rem}
 .btn .arr{display:inline-block;transition:transform .25s ease}.btn:hover .arr.down{transform:translateY(4px)}.btn:hover .arr.right{transform:translateX(4px)}
 .stack{display:flex;flex-direction:column;align-items:stretch;gap:.9rem;max-width:22rem;margin-top:1.75rem}.stack .btn{margin:0;justify-content:center}
 
@@ -78,8 +78,9 @@ section.wrap,.band{padding-block:clamp(4rem,9vw,7.5rem)}
 .door{background:var(--bone);border:1px solid var(--line);border-radius:28px;padding:clamp(2rem,5vw,4rem);display:flex;flex-direction:column;align-items:flex-start;gap:.4rem}
 .door.dark{background:var(--ink);color:#fff;border-color:var(--ink)}.door.dark p{color:var(--mist)}
 .door h3{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(1.7rem,3.2vw,2.6rem);line-height:1.12}
-.door p{margin:0 0 1.6rem}.door .btn,.door .iri{margin-top:auto}
-.row{display:grid;grid-template-columns:13rem 1fr auto;gap:.5rem 2rem;align-items:baseline;padding-block:2.25rem;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.door p{margin:0 0 1.6rem}.door .btn,.door .iri{margin-top:auto;min-width:13.5rem;justify-content:center}
+.about .rows{margin-top:clamp(1.5rem,4vw,3rem);border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:17rem 1fr auto;gap:.5rem 2rem;align-items:baseline;padding-block:2.25rem;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
 .row p{margin:0}.go{font-weight:700;color:var(--brown);text-decoration:underline;text-underline-offset:.2em;white-space:nowrap}
 .row:hover h2{color:var(--brown)}
 .cols{display:grid;grid-template-columns:1fr 2fr;gap:1.25rem 3rem}
@@ -98,8 +99,8 @@ section.wrap,.band{padding-block:clamp(4rem,9vw,7.5rem)}
 .car-head h2{font-family:"Open Sans",Arial,sans-serif;font-weight:400;font-size:clamp(2rem,3.4vw,2.75rem);line-height:1.1;letter-spacing:-.02em}
 .car-head h2 em{font-family:"Times New Roman",Times,Georgia,serif;font-style:italic;font-size:1.08em}
 .car-head p{margin:0;color:var(--soft)}
-.car{position:relative;overflow:hidden;padding-block:1.5rem;margin-inline:calc(var(--pad)*-1)}
-.track{display:flex;gap:24px;padding-left:var(--pad);transition:transform .8s cubic-bezier(.4,0,.2,1);will-change:transform}
+.car{position:relative;overflow:hidden;padding:1.5rem 16px;margin-inline:-16px}
+.track{display:flex;gap:24px;transition:transform .8s cubic-bezier(.4,0,.2,1);will-change:transform}
 .track.snap,.track.snap>*{transition:none!important}
 .card{flex:0 0 auto;width:var(--cw,427.5px);background:#fff;border-radius:32px;padding:2rem 1.5rem;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 4px 16px rgba(0,0,0,.08);transition:opacity .4s ease-out,transform .4s ease-out}
 .band .card{box-shadow:0 4px 16px rgba(40,30,20,.09)}
@@ -111,10 +112,7 @@ section.wrap,.band{padding-block:clamp(4rem,9vw,7.5rem)}
 .car-nav{display:flex;gap:1rem;margin-top:2rem}
 .car-nav button{width:3rem;height:3rem;border-radius:50%;border:1px solid rgba(12,12,12,.2);background:none;display:grid;place-items:center;cursor:pointer;transition:background .2s}
 .car-nav button:hover{background:rgba(12,12,12,.06)}.car-nav svg{width:1.25rem;height:1.25rem;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media(min-width:768px){.card{border-radius:40px;padding:2.36rem 6rem 2.63rem 2.5rem}
-/* as in the carousel spec: heading, cards and arrows sit in a right-aligned 56rem column that shows two cards */
-[data-car] .car-head,[data-car] .car,[data-car] .car-nav{max-width:56rem;margin-left:auto;margin-right:0}
-[data-car] .car{padding-left:1.5rem}[data-car] .track{padding-left:0}[data-car] .car-nav{padding-left:1.5rem}}
+@media(min-width:768px){.card{border-radius:40px;padding:2.36rem 6rem 2.63rem 2.5rem}}
 /* speaking page: summits and quotes read as one block */
 .duo [data-car]+[data-car]{margin-top:clamp(2.25rem,4.5vw,3.5rem)}.duo .car-head{margin-bottom:clamp(1.25rem,2.5vw,2rem)}.duo .card{cursor:pointer}
 .car-note{position:absolute;left:50%;bottom:.1rem;transform:translateX(-50%);margin:0;font-size:.78rem;font-weight:700;letter-spacing:.06em;color:#fff;background:rgba(12,12,12,.82);padding:.3rem .8rem;border-radius:999px;white-space:nowrap;pointer-events:none}.car-note:empty{display:none}
@@ -212,6 +210,15 @@ footer{border-top:6px solid var(--ink);padding-block:2.75rem}
 .doors,.cols,.kit{grid-template-columns:1fr}.row{grid-template-columns:1fr}
 .page-meta{flex-direction:column;align-items:center;text-align:center;padding-top:1.25rem}
 .statement .since{font-size:.62em}
+/* phones: smaller type and tighter spacing */
+body{font-size:.97rem;line-height:1.6}
+.home .stage{--w:min(96vw,430px)}
+section.wrap,.band{padding-block:2.75rem}
+h2{font-size:1.55rem}.statement{font-size:1.7rem}.lead{font-size:1.02rem;margin-top:1.1rem}
+.door{padding:1.5rem;border-radius:22px}.door h3{font-size:1.4rem}.door p{margin-bottom:1.2rem}.doors{gap:1rem;margin-top:1.5rem}
+.row{padding-block:1.4rem}.car-head h2{font-size:1.6rem}.car-head{margin-bottom:1rem}
+.card{padding:1.5rem 1.25rem;border-radius:24px}.poster .ev{font-size:1.5rem}.poster .face{padding:1.25rem 1.4rem}
+.kit article{padding:1.25rem}.btn,.iri{font-size:.88rem}
 .side{font-size:1.02rem;line-height:1.36rem;padding:.8rem .9rem .7rem 1.9rem;background:linear-gradient(90deg,transparent 1.35rem,rgba(91,68,51,.45) 1.35rem,rgba(91,68,51,.45) calc(1.35rem + 1.5px),transparent calc(1.35rem + 1.5px)),repeating-linear-gradient(180deg,transparent 0,transparent calc(1.36rem - 1px),rgba(100,105,115,.28) calc(1.36rem - 1px),rgba(100,105,115,.28) 1.36rem),#f7f1e3;background-position:0 0,0 .8rem}
 .side h3{font-size:1.36rem;line-height:1.36rem}
 .shot{grid-template-columns:5.5rem 1fr}

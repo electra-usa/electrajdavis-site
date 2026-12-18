@@ -67,7 +67,7 @@ def page(path, title, desc, body, graph, r, body_class="", og_type="website", ex
 </head>
 <body class="{body_class}">
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><a class="name" href="{r}">Electra J. Davis, MBA</a><nav aria-label="Main">{a("projects/", "Projects", "projects")}{a("cv/", "CV", "cv")}{a("speaking/", "Speaking", "speaking")}</nav></header>
+<header class="top"><a class="name" href="{r}">Electra J. Davis, MBA</a><nav aria-label="Main">{a("projects/", "Projects", "projects")}{a("cv/", "Work History", "cv")}{a("speaking/", "Speaking", "speaking")}</nav></header>
 <main id="main">
 {body}
 </main>
@@ -108,18 +108,16 @@ home = f'''<section class="stage" aria-label="Introduction">
 <div class="hero-meta"><p class="tagline">Career Operations Leader. Specialist in &ldquo;Boring&rdquo; AI and Platform Agnostic Knowledge Management Systems.</p>{IRI.format(r="./")}</div>
 </section>
 <section class="intro wrap rv"><p class="statement">&ldquo;Boring&rdquo; AI specialist and experienced organizational transformation leader <span class="since">who&rsquo;s been doing workforce efficiency and operations since carbon paper and triplicate documentation.</span></p>
-<p class="lead sub">Now I use AI and automation to make the tasks that support how things run more efficient.</p>
-<p class="lead">An Army retiree with 20+ years in operations and an MBA in Data Analytics and Marketing, I specialize in operations and back-office automation, data-informed decision making, and risk management through knowledge management.</p></section>
+<p class="lead sub">Now I use AI and automation to help things run more efficiently.</p></section>
 <section class="fork wrap" aria-labelledby="q"><h2 id="q" class="rv">What brings you here?</h2>
-<div class="doors rv"><div class="door"><h3>Stay and look around</h3><p>See my projects, my CV and my talks.</p><a class="btn big" href="#look">Stay here <span class="arr down" aria-hidden="true">&darr;</span></a></div>
-<div class="door dark"><h3>I&rsquo;m here for consulting work</h3><p>Go to my business consulting side, Stractical.AI.</p><a class="iri" href="./consulting/">Take me to consulting <span class="arr" aria-hidden="true">&rarr;</span></a></div></div></section>
-<section id="look" class="wrap rows rv">
+<div class="doors rv"><div class="door"><h3>I&rsquo;m here to find out more about Electra.</h3><p>See my projects, my work history and my talks.</p><a class="btn" href="#look">Stay and look around <span class="arr down" aria-hidden="true">&darr;</span></a></div>
+<div class="door dark"><h3>I&rsquo;m here for consulting work.</h3><p>Go to my business consulting side, Stractical.AI.</p><a class="iri" href="./consulting/">Take me to consulting <span class="arr" aria-hidden="true">&rarr;</span></a></div></div></section>
+<section id="look" class="wrap about rv"><p class="lead">An Army retiree with 20+ years in operations and an MBA in Data Analytics and Marketing, I specialize in operations and back-office automation, data-informed decision making, and risk management through knowledge management.</p>
+<div class="rows">
 <a class="row" href="./projects/"><h2>Projects</h2><p>Here&rsquo;s what I&rsquo;ve built, including what&rsquo;s finished and what&rsquo;s still a demo.</p><span class="go">See the projects</span></a>
-<a class="row" href="./cv/"><h2>CV</h2><p>I spent 20+ years in Army operations, then finished an MBA in 2026. Download my CV or my resume.</p><span class="go">Get my CV</span></a>
-<a class="row" href="./speaking/"><h2>Speaking</h2><p>Need a speaker? I talk about AI that runs the back office, and what has to be in place before it can.</p><span class="go">See my talks</span></a>
-</section>
-<section class="band"><div class="wrap cols rv"><h2>About Electra</h2><p class="bio">{esc(FULL_BIO)}</p></div></section>
-<section class="wrap next center rv"><h2>Catch me live on January 20, 2027</h2><p>I&rsquo;m speaking at the Expert Advantage Summit, a virtual event. My talk is &ldquo;4 Never-Included-in-Other-Builds Files in My Business Brain That Make My AI Need Less Babysitting.&rdquo;</p><a class="btn" href="./speaking/">See the talk <span class="arr right" aria-hidden="true">&rarr;</span></a></section>'''
+<a class="row" href="./cv/"><h2>Work History</h2><p>I spent 20+ years in Army operations, then finished an MBA in 2026. Download my CV or my resume.</p><span class="go">See my work history</span></a>
+<a class="row" href="./speaking/"><h2>Speaking</h2><p>Need a speaker? I talk about AI that runs the back office, and what has to be in place before it can. My bios and press kit are there too.</p><span class="go">See my talks</span></a>
+</div></section>'''
 home_head = '''<!-- FACEBOOK DOMAIN VERIFICATION: paste Meta's tag on the next line (home page only) -->
 <link rel="preload" href="./assets/face/rest-640.webp" as="image" type="image/webp" crossorigin media="(max-width:759px)">
 <link rel="preload" href="./assets/face/rest-1024.webp" as="image" type="image/webp" crossorigin media="(min-width:760px)">
@@ -279,7 +277,7 @@ JOBS = [
   ("BS, Business Administration", "Charter Oak State College", "2016"),
   ("Operations, learning and people leadership roles", "U.S. Army, United States and overseas", "2001 to 2016"),
 ]
-cv = stage("CV", "20+ years in operations. MBA, Data Analytics and Marketing.", "../") + f'''
+cv = stage("Work History", "20+ years in operations. MBA, Data Analytics and Marketing.", "../") + f'''
 <section class="wrap"><div class="cvgrid">
 <div class="rv"><h2>The dates and numbers are all in the download.</h2><p class="lead">Take the full CV if you want everything, or the two-page resume if you want the short version.</p>
 <div class="stack"><a class="btn big" href="../assets/Electra-Davis-CV.pdf" download>Download my CV <span class="arr down" aria-hidden="true">&darr;</span></a><a class="btn big ghost" href="../assets/Electra-Davis-Resume.pdf" download>Download my resume <span class="arr down" aria-hidden="true">&darr;</span></a></div></div>
@@ -287,8 +285,8 @@ cv = stage("CV", "20+ years in operations. MBA, Data Analytics and Marketing.", 
 <div class="tl"><ol class="tl-list">{"".join(f'<li class="tl-item"><b>{esc(t)}</b><span>{esc(o)}</span><span>{esc(d)}</span></li>' for t, o, d in JOBS)}</ol></div></div>
 </div></section>'''
 occ = [{"@type": "OrganizationRole", "roleName": t, "description": o + ", " + d} for t, o, d in JOBS if "U.S. Army" in o or "Independent" in o]
-write("cv/index.html", page("/cv/", "CV and resume | Electra J. Davis, MBA", "Download the CV or resume of Electra J. Davis, MBA: 20+ years in U.S. Army operations, an MBA in Data Analytics and Marketing from Tulane, and hands-on AI and automation work.", cv,
-  [dict(PERSON, hasOccupation=occ), WEBSITE, crumbs("CV", "/cv/"), {"@type": "ProfilePage", "url": SITE + "/cv/", "dateModified": TODAY, "mainEntity": {"@id": SITE + "/#electra"}}], "../", nav="cv", og_type="profile"))
+write("cv/index.html", page("/cv/", "Work history, CV and resume | Electra J. Davis, MBA", "Download the CV or resume of Electra J. Davis, MBA: 20+ years in U.S. Army operations, an MBA in Data Analytics and Marketing from Tulane, and hands-on AI and automation work.", cv,
+  [dict(PERSON, hasOccupation=occ), WEBSITE, crumbs("Work History", "/cv/"), {"@type": "ProfilePage", "url": SITE + "/cv/", "dateModified": TODAY, "mainEntity": {"@id": SITE + "/#electra"}}], "../", nav="cv", og_type="profile"))
 
 # ---------------------------------------------------------------- CONSULTING
 cmail = f"mailto:{EMAIL}?subject=Consulting%20inquiry"
