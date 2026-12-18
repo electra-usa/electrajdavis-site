@@ -115,6 +115,9 @@ section.wrap,.band{padding-block:clamp(4rem,9vw,7.5rem)}
 /* as in the carousel spec: heading, cards and arrows sit in a right-aligned 56rem column that shows two cards */
 [data-car] .car-head,[data-car] .car,[data-car] .car-nav{max-width:56rem;margin-left:auto;margin-right:0}
 [data-car] .car{padding-left:1.5rem}[data-car] .track{padding-left:0}[data-car] .car-nav{padding-left:1.5rem}}
+/* speaking page: summits and quotes read as one block */
+.duo [data-car]+[data-car]{margin-top:clamp(2.25rem,4.5vw,3.5rem)}.duo .car-head{margin-bottom:clamp(1.25rem,2.5vw,2rem)}.duo .card{cursor:pointer}
+.car-note{position:absolute;left:50%;bottom:.1rem;transform:translateX(-50%);margin:0;font-size:.78rem;font-weight:700;letter-spacing:.06em;color:#fff;background:rgba(12,12,12,.82);padding:.3rem .8rem;border-radius:999px;white-space:nowrap;pointer-events:none}.car-note:empty{display:none}
 [data-car] .car-head.rv.in{animation-delay:.1s}[data-car] .car.rv.in{animation-delay:.3s}[data-car] .car-nav.rv.in{animation-delay:.4s}
 
 /* Event posters: the summit on the face, my talk on hover */
@@ -125,7 +128,7 @@ section.wrap,.band{padding-block:clamp(4rem,9vw,7.5rem)}
 .poster .when{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
 .poster .ev{font-family:Anton,Impact,sans-serif;font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.08;text-transform:uppercase}
 .poster .host{font-size:.9rem;opacity:.85}
-.poster .talk{position:absolute;inset:0;background:rgba(8,8,8,.88);color:#fff;display:flex;flex-direction:column;justify-content:center;gap:.75rem;padding:2rem;opacity:0;transition:opacity .35s ease}
+.poster .talk{position:absolute;inset:0;background:rgba(8,8,8,.97);color:#fff;display:flex;flex-direction:column;justify-content:center;gap:.75rem;padding:2rem;opacity:0;transition:opacity .35s ease}
 .poster .talk small{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--tan)}
 .poster .talk b{font-family:"Times New Roman",Times,Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(1.3rem,2.2vw,1.7rem);line-height:1.25}
 .poster:hover .talk,.poster:focus .talk,.poster:focus-within .talk{opacity:1}

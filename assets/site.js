@@ -26,13 +26,17 @@ if('IntersectionObserver' in window&&!reduced){
     if(dir<0&&offset<=0)set(offset+step*n,true);
     set(offset+dir*step);
     setTimeout(function(){if(offset>=step*n*2-1)set(offset-step*n,true);busy=false},reduced?0:820)}
-  root.querySelector('.prev').addEventListener('click',function(){go(-1)});
-  root.querySelector('.next').addEventListener('click',function(){go(1)});
+  var pb=root.querySelector('.prev'),nb=root.querySelector('.next');if(pb)pb.addEventListener('click',function(){go(-1)});if(nb)nb.addEventListener('click',function(){go(1)});
   car.addEventListener('mouseenter',function(){paused=true});car.addEventListener('mouseleave',function(){paused=false});
   car.addEventListener('focusin',function(){paused=true});car.addEventListener('focusout',function(){paused=false});
-  var sx=null;car.addEventListener('pointerdown',function(e){sx=e.clientX});car.addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40)go(dx<0?1:-1)});
+  /* press a card to hold the carousel so it can be read; press again to let it run. A sideways swipe still moves one card. */
+  var held=false,note=null;
+  if(auto&&!pb){note=document.createElement('p');note.className='car-note';note.setAttribute('aria-live','polite');car.appendChild(note)}
+  function hold(v){held=v;root.classList.toggle('held',v);if(note)note.textContent=v?'Paused. Press a card again to play.':''}
+  var sx=null;car.addEventListener('pointerdown',function(e){sx=e.clientX});car.addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40){go(dx<0?1:-1);return}if(note&&e.target.closest&&e.target.closest('.card'))hold(!held)});
+  car.addEventListener('keydown',function(e){if(note&&(e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('card')){hold(!held);e.preventDefault()}});
   addEventListener('resize',size);size();
-  if(auto)setInterval(function(){if(!paused&&!document.hidden)go(right?-1:1)},3000);
+  if(auto)setInterval(function(){if(!paused&&!held&&!document.hidden)go(right?-1:1)},3000);
 });
 
 /* experience timeline: the list drifts upward and loops */

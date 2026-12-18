@@ -165,15 +165,17 @@ speaking = stage("Speaking", "In-person events. Virtual events. Corporate traini
 {tilt("l", "electra-headshot-frame", "Electra J. Davis, headshot", "Photo")}
 <div class="mid rv"><h2>Need a speaker?</h2><p class="lead">I&rsquo;m available for in-person events, virtual events, and corporate training.</p><a class="btn big" href="{mail}">Email a speaking request</a></div>
 </div></section>
-<section class="band" data-car data-dir="right" aria-labelledby="where"><div class="wrap">
-<div class="car-head rv"><h2 id="where">Where I&rsquo;ve <em>spoken</em></h2><p>Hover or tap a summit to see my talk.</p></div>
+<section class="band duo" aria-label="Where I have spoken and what attendees say"><div class="wrap">
+<div data-car data-dir="right" role="group" aria-labelledby="where">
+<div class="car-head rv"><h2 id="where">Where I&rsquo;ve <em>spoken</em></h2><p>Press a card to pause it. Summit cards show my talk.</p></div>
 <div class="car rv"><div class="track">{"".join(poster(e) for e in EVENTS)}</div></div>
-{ARROWS}</div></section>
-<section class="wrap" data-car aria-labelledby="say">
+</div>
+<div data-car role="group" aria-labelledby="say">
 <div class="car-head rv"><h2 id="say">What <em>attendees</em> say</h2></div>
 <div class="car rv"><div class="track">{"".join(quote(t) for t in QUOTES)}</div></div>
-{ARROWS}</section>
-<section class="band" aria-labelledby="press"><div class="wrap">
+</div>
+</div></section>
+<section class="wrap" aria-labelledby="press"><div>
 <h2 id="press" class="rv">Press and media kit</h2><p class="lead rv">For event hosts, podcasters and journalists. Copy what you need.</p>
 <div class="kit rv">
 <article><h3>One-line bio</h3><p id="b0">{esc(ONE_LINE)}</p><button class="btn ghost" type="button" data-copy="b0">Copy one-liner</button></article>
