@@ -161,7 +161,7 @@ mail = f"mailto:{EMAIL}?subject=Speaking%20request%20for%20Electra%20J.%20Davis&
 speaking = stage("Speaking", "In-person events. Virtual events. Corporate training.", "../") + f'''
 <section class="wrap"><div class="ask one">
 <div class="pic rv">{tilt("l", "electra-headshot-frame", "Electra J. Davis, headshot", "Photo")}</div>
-<div class="mid rv"><h2>Need a speaker?</h2><p class="lead">I&rsquo;m available for in-person events, virtual events, and corporate training.</p><a class="btn spk" href="{mail}">Email me to speak</a></div>
+<div class="mid rv"><h2>Need a speaker?</h2><p class="lead">I&rsquo;m available for in-person events, virtual events, and corporate training.</p><a class="btn spk" href="{mail}">Email an engagement</a></div>
 </div></section>
 <section class="band duo" aria-label="Where I have spoken and what attendees say"><div class="wrap">
 <div data-car data-bleed data-dir="right" role="group" aria-labelledby="where">
