@@ -295,8 +295,9 @@ STATS_A = [
 STATS_B = [
   stat("Hours of hands-on building with AI", (1000, "", "+")),                                        # resume
   stat("Adults trained in person", (967, "", "+")),                                                   # her figure
-  stat("Enterprise modernization rollouts supported", (2, "", "x")),                                  # resume wording
-  stat("Years in trusted advisor roles to senior leaders", (5,)),                                     # Aug 2018 to Jun 2023, to confirm
+  stat("Enterprise software rollouts supported, leading training and adoption", (2, "", "x")),        # count: resume; role: Nov 30 interview transcript
+  stat("Years as a trusted advisor to senior leaders", (10, "", "+")),                                # Nov 30 interview transcript: "more than a decade"
+  stat("Years of quarterly metrics reporting to executive leaders", (10, "", "+")),                   # Nov 30 interview transcript
   stat("Hours of manual admin removed from one product launch", (28,)),                               # resume
   stat("Years in U.S. Army operations", (20, "", "+")),                                               # resume
 ]
