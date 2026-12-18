@@ -182,17 +182,18 @@ speaking = stage("Speaking", "In-person events. Virtual events. Corporate traini
 <article id="k-medium"><h3>Medium bio <small>under 750 characters</small></h3><p id="b3">{esc(MID_BIO)}</p><button class="btn ghost" type="button" data-copy="b3">Copy medium bio</button></article>
 <article id="k-long"><h3>Long bio <small>166 words</small></h3><p id="b1">{esc(FULL_BIO)}</p><button class="btn ghost" type="button" data-copy="b1">Copy long bio</button></article>
 <article id="k-facts"><h3>Fast facts</h3><ul>
-<li>U.S. Army retiree with 20+ years in operations</li>
-<li>MBA in Data Analytics and Marketing, Tulane University, 2026</li>
-<li>Google Cloud Certified Generative AI Leader</li>
-<li>Founder of Electra Simplifies Systems and Electra Davis Consulting</li>
-<li>Runs the Skool community Invisible Links and Workflows</li>
-<li>Based in New Orleans, LA</li></ul></article>
+<li>20+ year U.S. Army Military Intelligence Corps retiree with extensive experience in Strategic Planning, Operations Management, and Human Psychology</li>
+<li>MBA in Data Analytics and Marketing</li>
+<li>Late/Adult ADHD diagnosis, which influences all training material produced</li>
+<li>Originally from Connecticut, Electra misses New England Fall Leaves</li>
+<li>Kansas City area also holds a spot in Electra&rsquo;s heart, it&rsquo;s the only place she spent more than four years at since joining the Army</li>
+<li>Now based in another city she loves, New Orleans may very well be her forever home.</li></ul></article>
 <article id="k-topics"><h3>Talk topics</h3><ul>
-<li>4 Never-Included-in-Other-Builds Files in My Business Brain That Make My AI Need Less Babysitting</li>
-<li>Dollface, You&rsquo;ve Got an AI Staff. So Why Are You Still the Head Butler?</li>
-<li>Gaslighting, Backup Brains &amp; ADHD Founder Success</li>
-<li>The Type-A, Free-Spirit Run Business</li></ul></article>
+<li>Solutions for Neuro-Divergent AI users to better manage projects, workflows and ideas</li>
+<li>AI Platform Agnostic Knowledge Management / Backup Brain Setups</li>
+<li>AI memory setups and how it affects day-to-day interactions with AI (including AI Gaslighting)</li>
+<li>Risk Management for every-day AI users</li>
+<li>Visual Management of Agentic Workflows for Neuro-Diverse AI users</li></ul></article>
 <article id="k-headshot"><h3>Headshot</h3><div class="shot"><img src="../assets/electra-davis-headshot.jpg" alt="Headshot of Electra J. Davis" loading="lazy" width="320" height="320"><p style="margin:0"><a href="../assets/electra-davis-headshot.jpg" download>Download the headshot</a></p></div></article>
 <article id="k-contact"><h3>Contact</h3><p>For speaking, podcast and media requests, email <a href="mailto:{EMAIL}">{EMAIL}</a> or message me on <a href="https://linkedin.com/in/electrajdavis">LinkedIn</a>.</p></article>
 </div></div></section>'''
