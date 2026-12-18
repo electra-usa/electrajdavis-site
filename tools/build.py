@@ -302,11 +302,9 @@ STATS_B = [
   stat("Years in U.S. Army operations", (20, "", "+")),                                               # resume
 ]
 cv = stage("Work History", "20+ years in operations. MBA, Data Analytics and Marketing.", "../") + f'''
-<section class="whsec solo" aria-label="Career numbers and resume download">
-<div class="stats rv" aria-label="Career numbers">
-<div class="srow"><div class="strack">{"".join(STATS_A)}</div></div>
-<div class="srow" data-dir="right"><div class="strack">{"".join(STATS_B)}</div></div>
-</div>
+<section class="whsec solo" aria-label="Experience timeline and resume download">
+<div class="exp rv" aria-label="Experience timeline"><span class="chip"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="2.5" width="11" height="10" rx="2"/><path d="M1.5 6h11M4.5 1v3M9.5 1v3"/></svg>Experience</span>
+<div class="tl"><ol class="tl-list">{"".join(f'<li class="tl-item"><b>{esc(t)}</b><span>{esc(o)}</span><span>{esc(d)}</span></li>' for t, o, d in JOBS)}</ol></div></div>
 <div class="whside">
 <a class="btn big rv" href="../assets/Electra-Davis-Resume.pdf" download>Download My Resume <span class="arr down" aria-hidden="true">&darr;</span></a>
 </div></section>'''
@@ -356,7 +354,7 @@ Based in New Orleans, LA. Contact: {EMAIL}
 
 ## Pages
 - [Projects]({SITE}/projects/): custom skills, plugins and workflows, real estate analysis tools and home staging systems, each marked live, demo or in progress
-- [Work History]({SITE}/cv/): resume download and career numbers
+- [Work History]({SITE}/cv/): resume download, with an experience timeline
 - [Speaking]({SITE}/speaking/): where she has spoken, what attendees say, and a press kit with bios, fast facts, talk topics and a headshot
 - [Consulting]({SITE}/consulting/): Electra Davis Consulting, AI and automation for service businesses with teams under 50. Stractical.AI is its consulting brand.
 
