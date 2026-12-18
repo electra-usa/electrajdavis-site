@@ -71,7 +71,7 @@ class Page:
 p = Page(0)
 l = find(0, "816.835.9828"); p.replace(l, [l["text"].replace(" | 816.835.9828", "").strip()], centered=True)
 l = find(0, ">1,000+");      p.replace(l, [l["text"].replace("and  >1,000+", "and >1,000").rstrip()])
-l = find(0, "new tools.");   p.replace(l, ["new tools. Google Cloud Certified Generative AI Leader."])
+l = find(0, "new tools.");   p.replace(l, ["new tools. Google Cloud Generative AI Leader Certified."])
 splice(p, find(0, "Built and test"), "test", "tested")
 l = find(0, "Claudel");      p.replace(l, [l["text"].replace("Claudel", "Claude").rstrip()])
 p.finish()
@@ -84,7 +84,7 @@ ind = find(0, "INDEPENDENT BUSINESS & AI PROJECTS"); G = ind["base"] - base_abov
 p.dy += G - ((cert["base"] + p.dy) - base_above(1, svc["base"]))      # match it above Certifications
 splice(p, cert, "LEADERSHIP", "PROFESSIONAL", bold=True)
 l = find(1, "Exam Scheduled Late November")
-p.replace(l, ["Certified Google Generative AI Leader (December 2026)", "(Exam Scheduled January 2027) PMP Certification", "Agile and Scrum Frameworks (Familiar)"], old_lines=2)
+p.replace(l, ["Google Cloud, Generative AI Leader Certification (December 2026)", "(Exam Scheduled January 2027) PMP Certification", "Agile and Scrum Frameworks (Familiar)"], old_lines=2)
 p.keep_to(p.y + 0.2); p.dy += 6.0                                      # a little more space between the Agile line and Skills & Software
 ops3 = find(1, "in-the-loop guardrails)"); last = find(1, "management", exact=True)   # last = the lone last line of the paragraph
 assert abs(last["base"] - ops3["base"] - 13.3) < 0.2
