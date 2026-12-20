@@ -54,7 +54,9 @@ em.serif,.serif{font-family:"Times New Roman",Times,Georgia,serif;font-style:ita
 @keyframes fadein{from{opacity:0}to{opacity:1}}
 
 /* Consulting button: gradient from the blonde in the portrait hair to tan, no dark brown */
-.iri{position:relative;display:inline-flex;align-items:center;gap:.6em;padding:calc(.62rem + 1.5px) calc(1.2rem + 1.5px);border-radius:999px;color:var(--ink);font:600 .9rem/1.2 "Open Sans",Arial,sans-serif;letter-spacing:.01em;text-decoration:none;background:linear-gradient(100deg,#e0cdb4 0%,#c6a587 100%);border:0;transition:filter .25s ease,transform .25s ease}
+.iri{position:relative;display:inline-flex;align-items:center;gap:.6em;padding:calc(.62rem + 1.5px) calc(1.2rem + 1.5px);border-radius:999px;color:var(--ink);font:600 .9rem/1.2 "Open Sans",Arial,sans-serif;letter-spacing:.01em;text-decoration:none;background:linear-gradient(100deg,#e0cdb4 0%,var(--bone) 100%);border:0;transition:filter .25s ease,transform .25s ease}
+/* on cream or white the pale end needs an edge; black areas do not */
+.iri:not(:focus-visible){box-shadow:inset 0 0 0 1px #d8c3a7}.page-meta .iri:not(:focus-visible),.door.dark .iri:not(:focus-visible),.hero-meta .iri:not(:focus-visible){box-shadow:none}
 .iri:hover{filter:brightness(1.06);transform:translateY(-2px)}
 .iri:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 6px #fff}
 .iri .arr{display:inline-block;transition:transform .25s ease}.iri:hover .arr{transform:translateX(4px)}
